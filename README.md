@@ -78,6 +78,19 @@ ReproLens aims to simplify this process by automatically capturing relevant brow
 
 \## System Architecture
 
+## Screenshots
+
+### 1. ReproLens Dashboard
+![ReproLens Dashboard](Screenshots/dashboard.png)
+
+### 2. Incident Details and Diagnosis
+![Incident Details](Screenshots/incident-details.png)
+
+### 3. Reproduction Timeline
+![Reproduction Timeline](Screenshots/timeline.png)
+
+### 4. JSON Incident Report Export
+![JSON Export](Screenshots/json-export.png)
 
 
 ReproLens consists of two primary components:
