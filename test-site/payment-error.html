@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReproLens - Error Testing Page</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #202938;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #334155;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        p {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        button {
+            display: inline-block;
+            margin: 7px 5px 7px 0;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .danger {
+            background: #dc2626;
+        }
+
+        .danger:hover {
+            background: #b91c1c;
+        }
+
+        .warning {
+            background: #d97706;
+        }
+
+        .warning:hover {
+            background: #b45309;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            padding: 11px;
+            margin: 10px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 5px;
+            color: #1e40af;
+        }
+
+        .resource-test {
+            margin-top: 15px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ReproLens 2.0 - Error Testing Page</h1>
+
+    <p>
+        Use this page to test automatic browser event capture,
+        incident detection, event correlation, diagnosis and
+        privacy sanitization in ReproLens.
+    </p>
+
+    <div class="status" id="status">
+        Ready. Click a test button to trigger an event.
+    </div>
+
+    <!-- 1. RUNTIME ERROR -->
+    <h2>1. Runtime Error</h2>
+
+    <p>Triggers an uncaught JavaScript exception.</p>
+
+    <button class="danger" onclick="triggerRuntimeError()">
+        Trigger Runtime Error
+    </button>
+
+    <!-- 2. UNHANDLED PROMISE REJECTION -->
+    <h2>2. Unhandled Promise Rejection</h2>
+
+    <p>Triggers a rejected Promise without a catch handler.</p>
+
+    <button class="danger" onclick="triggerUnhandledRejection()">
+        Trigger Unhandled Rejection
+    </button>
+
+    <!-- 3. NETWORK ERRORS -->
+    <h2>3. Network Errors - HTTP Status Codes</h2>
+
+    <p>
+        Sends requests to the ReproLens test server running
+        on port 9000.
+    </p>
+
+    <button onclick="triggerHttpError('/api/forbidden', 403)">
+        HTTP 403 - Forbidden
+    </button>
+
+    <button onclick="triggerHttpError('/api/not-found', 404)">
+        HTTP 404 - Not Found
+    </button>
+
+    <button onclick="triggerHttpError('/api/method-not-allowed', 405)">
+        HTTP 405 - Method Not Allowed
+    </button>
+
+    <button onclick="triggerHttpError('/api/server-error', 500)">
+        HTTP 500 - Internal Server Error
+    </button>
+
+    <button onclick="triggerHttpError('/api/bad-gateway', 502)">
+        HTTP 502 - Bad Gateway
+    </button>
+
+    <button onclick="triggerHttpError('/api/service-unavailable', 503)">
+        HTTP 503 - Service Unavailable
+    </button>
+
+    <button onclick="triggerHttpError('/api/gateway-timeout', 504)">
+        HTTP 504 - Gateway Timeout
+    </button>
+
+    <br>
+
+    <button class="danger" onclick="triggerNetworkFailure()">
+        Trigger Network Failure
+    </button>
+
+    <!-- 4. RESOURCE ERRORS -->
+    <h2>4. Resource Loading Error</h2>
+
+    <p>
+        Attempts to load a resource that does not exist.
+    </p>
+
+    <button class="warning" onclick="triggerResourceError()">
+        Trigger Resource Error
+    </button>
+
+    <div class="resource-test" id="resource-area"></div>
+
+    <!-- 5. CONSOLE ERROR -->
+    <h2>5. Console Error</h2>
+
+    <p>Writes an error message to the browser console.</p>
+
+    <button class="danger" onclick="triggerConsoleError()">
+        Trigger Console Error
+    </button>
+
+    <!-- 6. USER CLICK -->
+    <h2>6. User Click Interaction</h2>
+
+    <p>
+        Clicking these buttons generates user interaction events
+        if the extension's click monitoring is active.
+    </p>
+
+    <button onclick="showMessage()">
+        Test User Click
+    </button>
+
+    <!-- 7. FORM INTERACTION -->
+    <h2>7. Form Interaction</h2>
+
+    <p>
+        Enter dummy test information and submit the form.
+        Do not enter real personal information.
+    </p>
+
+    <form id="test-form">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Dummy username"
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Dummy email"
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Dummy password"
+        >
+
+        <button type="submit">
+            Test Form Interaction
+        </button>
+
+    </form>
+
+    <p class="note">
+        Form values are not intentionally stored or sent by this page.
+    </p>
+
+</div>
+
+<script>
+
+    // Display test status
+    function updateStatus(message) {
+        document.getElementById("status").textContent = message;
+    }
+
+    // 1. Runtime Error
+    function triggerRuntimeError() {
+        updateStatus("Runtime error triggered.");
+
+        setTimeout(() => {
+            throw new Error(
+                "ReproLens Test: Artificial runtime error"
+            );
+        }, 100);
+    }
+
+    // 2. Unhandled Promise Rejection
+    function triggerUnhandledRejection() {
+        updateStatus("Unhandled promise rejection triggered.");
+
+        Promise.reject(
+            new Error(
+                "ReproLens Test: Artificial unhandled promise rejection"
+            )
+        );
+    }
+
+    // 3. HTTP Network Errors
+    async function triggerHttpError(endpoint, expectedStatus) {
+        updateStatus(
+            "Sending request to trigger HTTP " + expectedStatus
+        );
+
+        try {
+            const response = await fetch(
+                "http://localhost:9000" + endpoint
+            );
+
+            updateStatus(
+                "HTTP response received: " + response.status
+            );
+
+            console.log(
+                "ReproLens HTTP test:",
+                response.status,
+                response.statusText
+            );
+
+            if (!response.ok) {
+                console.error(
+                    "ReproLens Test: HTTP request failed with status " +
+                    response.status
+                );
+            }
+
+        } catch (error) {
+            updateStatus("Network request failed: " + error.message);
+            console.error("Network test failed:", error);
+        }
+    }
+
+    // Additional network failure
+    function triggerNetworkFailure() {
+        updateStatus("Triggering network failure.");
+
+        fetch("http://localhost:9000/api/network-failure")
+            .catch(error => {
+                console.error(
+                    "ReproLens Test: Network failure",
+                    error
+                );
+            });
+    }
+
+    // 4. Resource Loading Error
+    function triggerResourceError() {
+        updateStatus("Triggering resource loading error.");
+
+        const image = document.createElement("img");
+
+        image.src =
+            "http://localhost:9000/missing-reprolens-image.png";
+
+        image.alt = "Missing test resource";
+
+        image.onerror = function() {
+            console.log("Test image failed to load.");
+        };
+
+        document.getElementById("resource-area").appendChild(image);
+    }
+
+    // 5. Console Error
+    function triggerConsoleError() {
+        updateStatus("Console error triggered.");
+
+        console.error(
+            "ReproLens Test: Artificial console error"
+        );
+    }
+
+    // 6. User Click
+    function showMessage() {
+        updateStatus("User click interaction detected.");
+
+        console.log("ReproLens Test: User clicked the test button.");
+    }
+
+    // 7. Form Interaction
+    document.getElementById("test-form").addEventListener(
+        "submit",
+        function(event) {
+            event.preventDefault();
+
+            updateStatus(
+                "Form interaction completed successfully."
+            );
+
+            console.log(
+                "ReproLens Test: Form submitted."
+            );
+        }
+    );
+
+</script>
+
+</body>
+</html>

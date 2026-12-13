@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ReproLens Privacy Test</title>
+</head>
+<body>
+    <h1>ReproLens Privacy Test</h1>
+
+    <form id="privacyForm">
+        <label>Email:</label>
+        <input type="email" id="email"
+            value="testuser@example.com">
+
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password"
+            value="MySecretPassword123">
+
+        <br><br>
+
+        <label>Phone:</label>
+        <input type="text" id="phone"
+            value="9876543210">
+
+        <br><br>
+
+        <button type="submit">Submit Test Form</button>
+    </form>
+
+    <script>
+        document.getElementById("privacyForm")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                fetch("http://localhost:9000/api/service-unavailable")
+                    .catch(() => {});
+            });
+    </script>
+</body>
+</html>
